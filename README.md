@@ -1,32 +1,32 @@
-# Cash Register Project
+# RPG Creature Search App
 
-This is a JavaScript project that simulates a cash register function, originally designed as a FreeCodeCamp certification project.
+A web application to search for RPG creatures and view their stats, designed as part of the FreeCodeCamp certification.
 
 ## Description
 
-The application calculates the change due to a customer based on the price of an item, the cash provided by the customer, and the available cash in the drawer (CID). It handles various scenarios:
-- **Insufficient Funds:** Customer doesn't provide enough cash.
-- **Exact Cash:** No change needed.
-- **Open:** Change can be returned from the drawer.
-- **Closed:** Exact change equals the total cash in drawer.
-- **Insufficient Funds (Drawer):** Not enough specific denominations or total cash to return exact change.
+This app allows users to search for creatures by name or ID. It fetches data from a public API and displays detailed information including:
+- **Creature Name & ID**
+- **Weight & Height**
+- **Types** (with color-coded badges)
+- **Special Abilities**
+- **Base Stats** (HP, Attack, Defense, Speed, etc.)
 
 ## Features
 
-- Dynamic calculation of change.
-- Visual display of cash in drawer.
-- Status updates (OPEN, CLOSED, INSUFFICIENT_FUNDS).
-- Responsive design.
+- **Search Functionality:** Enter a creature name or ID to retrieve data.
+- **Dynamic UI:** Updates the DOM with fetched data.
+- **Error Handling:** Alerts if the creature is not found.
+- **Responsive Design:** Optimized for various screen sizes.
 
 ## Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
+- **HTML5:** Semantic structure.
+- **CSS3:** Styling, grid/flexbox, and specific type coloring.
+- **JavaScript (ES6+):** Fetch API, DOM manipulation, async/await.
 
-## How to Use
+## How to use
 
-1.  Open `index.html` in your web browser.
-2.  Enter the cash amount provided by the customer in the input field.
-3.  Click the "Purchase" button.
-4.  View the status and change due in the display area.
+1. Open `index.html`.
+2. Type a creature name (e.g., "pikachu") or ID in the search box.
+3. Click "Search".
+4. View the creature's details and stats.

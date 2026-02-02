@@ -1,105 +1,66 @@
-let price = 19.5;
-let cid = [
-    ['PENNY', 1.01],
-    ['NICKEL', 2.05],
-    ['DIME', 3.1],
-    ['QUARTER', 4.25],
-    ['ONE', 90],
-    ['FIVE', 55],
-    ['TEN', 20],
-    ['TWENTY', 60],
-    ['ONE HUNDRED', 100]
-];
-
-const NOMINALS = {
-    "PENNY": 0.01,
-    "NICKEL": 0.05,
-    "DIME": 0.10,
-    "QUARTER": 0.25,
-    "ONE": 1,
-    "FIVE": 5,
-    "TEN": 10,
-    "TWENTY": 20,
-    "ONE HUNDRED": 100
-};
-
-let changeArray = [];
+const input = document.getElementById("search-input");
+const button = document.getElementById("search-button");
+const creatureName = document.getElementById("creature-name");
+const creatureId = document.getElementById("creature-id");
+const weight = document.getElementById("weight");
+const height = document.getElementById("height");
+const types = document.getElementById("types");
+const hp = document.getElementById("hp");
+const attack = document.getElementById("attack");
+const defense = document.getElementById("defense");
+const spAttack = document.getElementById("special-attack");
+const spDefense = document.getElementById("special-defense");
+const speed = document.getElementById("speed");
+const specialName = document.getElementById("special_name");
+const specialDesc = document.getElementById("special_desc");
 
 
-const cash = document.getElementById("cash");
-const changeDue = document.getElementById("change-due");
-const button = document.getElementById("purchase-btn");
-
-const cashRegister = () => {
-    let change = Number(cash.value) - price;
-    if (Number(cash.value) < price) {
-        return alert("Customer does not have enough money to purchase the item");
-    }
-    else if (Number(cash.value) === price) {
-        changeDue.textContent = "No change due - customer paid with exact cash";
-        return;
-    }
-    else {
-        alert(`Your change is ${change}`);
-    }
-
-    let total = 0;
-
-    cid.forEach(amount => {
-        let amounts = amount[1];
-        total += amounts;
-    })
-
-    const cidTotal = Number(total.toFixed(2));
-
-    if (cidTotal < change) {
-        return changeDue.textContent = "Status: INSUFFICIENT_FUNDS";
-    }
-
-    if (cidTotal === change) {
-        let closed = "Status: CLOSED\n";
-        cid.forEach(([name, amount]) => {
-            if (amount > 0) {
-                closed += `${name}: $${amount.toFixed(2)}\n`;
-            }
-        });
-
-        changeDue.textContent = closed;
-        return;
-    }
+async function creatureSearch(query) {
+    const url = `https://rpg-creature-api.freecodecamp.rocks/api/creature/${query}`;
 
 
-    changeArray = [];
-
-    cid.slice().reverse().forEach(item => {
-        let name = item[0];
-        let nameAmount = item[1];
-        let unitVal = NOMINALS[name];
-        let amountToReturn = 0;
-        if (unitVal <= change && nameAmount > 0) {
-            while (change >= unitVal && nameAmount >= unitVal) {
-                change -= unitVal;
-                nameAmount -= unitVal;
-                amountToReturn += unitVal;
-                change = Number(change.toFixed(2));
-            }
-            if (amountToReturn > 0) {
-                changeArray.push([name, Number(amountToReturn.toFixed(2))]);
-            }
+    try {
+        const res = await fetch(url);
+        if (!res.ok) {
+            alert("Creature not found");
+            return;
         }
-    })
-
-    if (change > 0) {
-        return changeDue.textContent = "Status: INSUFFICIENT_FUNDS";
+        const data = await res.json();
+        updateUI(data);
     }
-    else {
-        let resultText = "Status: OPEN\n";
-        changeArray.forEach(([name, amount]) => {
-            resultText += `${name}: $${amount.toFixed(2)}\n`;
-        })
-
-        changeDue.textContent = resultText;
+    catch (err) {
+        console.error(err)
     }
 }
 
-button.addEventListener("click", cashRegister);
+const updateUI = (data) => {
+    creatureName.textContent = data.name.toUpperCase();
+    creatureId.textContent = `#${data.id}`;
+    weight.textContent = `Weight: ${data.weight}`;
+    height.textContent = `Height: ${data.height}`;
+    types.innerHTML = "";
+    data.types.forEach((item) => {
+        let span = document.createElement("span");
+        span.textContent = item.name.toUpperCase();
+        span.classList.add("electric");
+        span.classList.add(item.name.toLowerCase());
+        types.appendChild(span);
+    })
+    specialName.textContent = data.special.name;
+    specialDesc.textContent = data.special.description;
+    hp.textContent = data.stats[0].base_stat;
+    attack.textContent = data.stats[1].base_stat;
+    defense.textContent = data.stats[2].base_stat;
+    spAttack.textContent = data.stats[3].base_stat
+    spDefense.textContent = data.stats[4].base_stat
+    speed.textContent = data.stats[5].base_stat
+}
+
+button.addEventListener("click", () => {
+    const value = input.value.toLowerCase().trim();
+    if (!value) {
+        alert("Please enter creature name or id");
+        return;
+    }
+    creatureSearch(value);
+})

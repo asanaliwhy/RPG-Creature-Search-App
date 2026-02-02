@@ -1,85 +1,188 @@
-*{
-  box-sizing:border-box;
-  padding:0;
-  margin:0;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
 }
 
-body{
-  background:#0a0a23;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-direction:column;
+body {
+  background: #1b1b32;
 }
 
-img{
-  width:180px;
-  margin-top:20px;
+img {
+  width: 180px;
+  margin: 20px auto;
+  display: block;
 }
 
-h1{
-  color:white;
-  margin-top:20px;
+h1 {
+  text-align: center;
+  color: white;
 }
 
-label{
-   color:white;
-   margin-top:20px;
-}
-input{
-  margin-top:10px;
-  padding:5px;
-}
-
-button{
-  padding:5px;
-  margin-top:12px;
-  background:#fec748;
-  border-radius:8px;
-  border:2px solid #feac32;
-  font-weight:bold;
-  cursor:pointer;
+.container {
+  width: 70%;
+  background: white;
+  margin: 30px auto;
+  padding: 8px 12px;
+  border-radius: 22px;
+  text-align: center;
 }
 
-.container{
-  width:85%;
-  background:#99c9ff;
-  margin-top:15px;
-  border-radius:50px;
+label {
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 15px;
+  display: block;
 }
 
-#total{
-  text-align:center;
-  margin:20px auto;
-  font-size:1.1rem;
-  color:white;
-  background:black;
-  width:40%;
-  padding:8px 12px;
+input {
+  padding: 8px;
+  border: 1px solid black;
+  box-shadow: 0 0 2px;
+  margin: 15px 5px;
+  border-radius: 10px;
+  margin-bottom: 40px;
 }
 
-#change{
-  background:white;
-  color:black;
-  width:70%;
-  margin:30px auto;
-  padding:5px;
-  border-radius:10px;
-  text-align:center;
+button {
+  padding: 10px;
+  border-radius: 14px;
+  border: none;
+  color: white;
+  background: #7f21ab;
 }
 
-#change-due{
-  color:white;
-  text-align:center;
-  margin-top:10px;
-  width:100px;
+#creature-name {
+  text-align: left;
+  font-weight: bold;
 }
 
-ul{
-  list-style:none;
-  padding:0;
+#creature-id {
+  margin-left: 2px;
 }
 
-li{
-  margin:4px 0;
+
+.name-id,
+.w-h,
+#types {
+  text-align: left;
+  margin-left: 15px;
+  margin-top: 8px;
+}
+
+#types {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: black;
+}
+
+.electric {
+  margin-left: 5px;
+  padding: 5px;
+  border-radius: 6px;
+}
+
+.stats-table {
+  margin-top: 40px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.stats-table thead th {
+  background: #7f21ab;
+  color: white;
+  padding: 10px;
+  border: 2px solid white;
+}
+
+.stats-table td {
+  background: #7f21ab;
+  color: white;
+  padding: 10px;
+  border: 2px solid white;
+}
+
+#special_name {
+  display: block;
+  text-align: left;
+  margin-left: 15px;
+  font-weight: bold;
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.descriptin {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+#special_desc {
+  margin-left: 15px;
+}
+
+.water {
+  background: #42a1ff;
+}
+
+.rock {
+  background: #baaa66;
+}
+
+.fire {
+  background: #ff6f52;
+}
+
+.electric {
+  background: #fecc33;
+}
+
+.dragon {
+  background: #9e93f1;
+}
+
+.grass {
+  background: #78cc55;
+}
+
+.poison {
+  background: #c68bb7;
+}
+
+.ice {
+  background: #66ccfe;
+}
+
+.fairy {
+  background: #ed99ed;
+}
+
+.ground {
+  background: #dfba52;
+}
+
+.flying {
+  background: #8899ff;
+}
+
+.bug {
+  background: #aabb23;
+}
+
+.dark {
+  background: #b59682;
+}
+
+.psychic {
+  background: #ff66a3;
+}
+
+.steel {
+  background: #abaabb;
+}
+
+.ghost {
+  background: #9995d0;
 }
